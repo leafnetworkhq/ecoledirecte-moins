@@ -23,6 +23,10 @@
 - Vie scolaire (absences, retards, colle ...)
 
 ## Utilisation
+### iOS / iPadOS
+#### Raccourci
+Release: https://www.icloud.com/shortcuts/72c53d078f974c89a0f5dff79adfa45f (jsdelivr, 24h updates, no rate limits)
+<hr>
 Executer le raccourci dans la feuille de partage du site ecoledirecte dans safari.
 
 1) ouvrir ecoledirecte.com sur safari
@@ -33,12 +37,9 @@ Executer le raccourci dans la feuille de partage du site ecoledirecte dans safar
 > [!warning]
 > Assurez-vous d'accorder toutes les autorisation que le raccourci demandera et d'autoriser l'éxécution de JavaScript dans Reglages > Apps > Raccourcis > Avancé > Autoriser l'éxécution de scripts
 
-### Raccourcis
-Release: https://www.icloud.com/shortcuts/f72134e919ef4267b4edd1fd53dbe680 (jsdelivr cdn, 24h update, no rate limits)
-<br>
-Beta/dev: https://www.icloud.com/shortcuts/d3de9061a50a4327a6395e16ce5bd3ac (raw github API, rate limits)
-<br>
-Debug/test panel: https://www.icloud.com/shortcuts/b51d6ab0ad4048588a5ddc57356e919f (raw github API, rate limits)
+### PC
+
+Copiez le contenu de ed.js et collez le dans la console de votre navigateur ouvert sur ecoledirecte.com et connecté.
 
 ## Sécurité/Confidentialité
 
@@ -51,14 +52,12 @@ Debug/test panel: https://www.icloud.com/shortcuts/b51d6ab0ad4048588a5ddc57356e9
 
 Toujours pas convaincu ? Regarde le code (main.js) et/ou les requêtes effectuées
 
-## broken to fix
--bug avec la messagerie qui s'overlaytoute seule
--certains elements n'ont pas de themes
--infos n'as pas de police
+## Broken to fix
 
-## a faire
--manuel
--meilleur ui devoirs
+- Les remarques n’apparaissent pas dans le carnet de correspondance 
+
+## Todo
+- Manuels
 **Raccourci** :
 
 GET https://cdn.jsdelivr.net/gh/NotANumber-dev/ecoledirecte-@main/main.js (Release)
@@ -91,8 +90,9 @@ POST https://api.ecoledirecte.com/v3/eleves/${id}/messages/${messageId}.awp?verb
 
 ## Changelog
 
-plus mis a jour, regarde le manuel
-no longer updated, look at the manual
+### v26.6
+ - refonte de l’interface + unification de l’ui
+ - bug fixes
 ### v26.5.1
  - themes
  - notes sur
