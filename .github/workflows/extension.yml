@@ -54,6 +54,6 @@ jobs:
           gh release create "$TAG" \
             dist/ecoledirecte-chrome.zip \
             dist/ecoledirecte-firefox.zip \
-            --title "Extension v${VERSION} — build ${GITHUB_RUN_NUMBER}" \
+            --title "Extension v${VERSION}" \
             --notes "Construite depuis ${GITHUB_SHA} sur ${GITHUB_REF_NAME}."
           echo "Release : $TAG"
