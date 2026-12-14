@@ -40,21 +40,16 @@ Beta/dev: https://www.icloud.com/shortcuts/d3de9061a50a4327a6395e16ce5bd3ac (raw
 <br>
 Debug/test panel: https://www.icloud.com/shortcuts/b51d6ab0ad4048588a5ddc57356e919f (raw github API, rate limits)
 
-## Extension Chrome / Firefox
+### Extension de navigateur
 
-Un workflow GitHub construit deux extensions (`dist/chrome`, `dist/firefox`) a chaque
-modification de `ed.js`. Chaque build cree une **release** avec deux fichiers :
-`ecoledirecte-chrome.zip` et `ecoledirecte-firefox.zip`. Ils sont aussi dans l'onglet
-**Actions** du depot.
+Téléchargez le package adapté a votre navigateur dans les releases, puis installez la:
 
 - Chrome / Edge / Brave : `chrome://extensions`, activer le mode developpeur,
   « Charger l'extension non empaquetee », choisir le dossier decompresse.
 - Firefox : `about:debugging#/runtime/this-firefox`, « Charger un module temporaire »,
   choisir `manifest.json`.
 
-L'extension ne fait rien tant qu'on ne clique pas sur son icone. Sur ecoledirecte.com,
-un clic ouvre l'interface, un second clic recharge la page pour la refermer. Un
-rechargement de la page la referme aussi.
+Clicker sur l'icone pour activer l extendion, reclicker/recharger la page pour annuler
 
 ## Sécurité/Confidentialité
 
