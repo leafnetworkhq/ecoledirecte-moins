@@ -43,8 +43,9 @@ Debug/test panel: https://www.icloud.com/shortcuts/b51d6ab0ad4048588a5ddc57356e9
 ## Extension Chrome / Firefox
 
 Un workflow GitHub construit deux extensions (`dist/chrome`, `dist/firefox`) a chaque
-modification de `ed.js`. Les archives sont dans l'onglet **Actions** du depot, artefacts
-`ecoledirecte-chrome` et `ecoledirecte-firefox`.
+modification de `ed.js`. Chaque build cree une **release** avec deux fichiers :
+`ecoledirecte-chrome.zip` et `ecoledirecte-firefox.zip`. Ils sont aussi dans l'onglet
+**Actions** du depot.
 
 - Chrome / Edge / Brave : `chrome://extensions`, activer le mode developpeur,
   « Charger l'extension non empaquetee », choisir le dossier decompresse.
