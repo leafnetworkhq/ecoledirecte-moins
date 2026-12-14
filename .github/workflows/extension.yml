@@ -1,0 +1,59 @@
+name: Build extension
+
+on:
+  push:
+    paths:
+      - "ed.js"
+      - "extension/**"
+      - "build/**"
+      - ".github/workflows/extension.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Verifier ed.js
+        run: node --check ed.js
+
+      - name: Assemble les extensions
+        run: node build/build-extension.mjs
+
+      - name: Faire les archives
+        run: |
+          cd dist/chrome && zip -qr ../ecoledirecte-chrome.zip .
+          cd ../firefox && zip -qr ../ecoledirecte-firefox.zip .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecoledirecte-chrome
+          path: dist/ecoledirecte-chrome.zip
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecoledirecte-firefox
+          path: dist/ecoledirecte-firefox.zip
+          if-no-files-found: error
+
+      - name: Creer la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./dist/chrome/manifest.json').version")
+          TAG="extension-v${VERSION}-build.${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
+          gh release create "$TAG" \
+            dist/ecoledirecte-chrome.zip \
+            dist/ecoledirecte-firefox.zip \
+            --title "Extension v${VERSION} — build ${GITHUB_RUN_NUMBER}" \
+            --notes "Construite depuis ${GITHUB_SHA} sur ${GITHUB_REF_NAME}."
+          echo "Release : $TAG"
